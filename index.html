@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adnan Aiman Mujeebuddin — Certifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0c10;
+      --surface:   #111318;
+      --border:    #1e2330;
+      --text:      #e8eaf0;
+      --muted:     #6b7280;
+      --aws:       #FF9900;
+      --azure:     #0078D4;
+      --capgemini: #0070AD;
+      --accent:    #7c6ee8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 60px 48px;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 1.5rem;
+      margin-top: 6px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-top: 14px;
+    }
+
+    /* ── GRID: 2×2 on laptop ── */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 60px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 26px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #2d3347; }
+
+    /* coloured left accent bar */
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      border-radius: 14px 0 0 14px;
+    }
+    .card.aws::before       { background: var(--aws); }
+    .card.azure::before     { background: var(--azure); }
+    .card.capgemini::before { background: var(--capgemini); }
+
+    .issuer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .issuer-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .aws        .issuer-dot { background: var(--aws); }
+    .azure      .issuer-dot { background: var(--azure); }
+    .capgemini  .issuer-dot { background: var(--capgemini); }
+
+    .issuer-name {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cert-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-bottom: 4px;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+
+    .meta-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta-value { font-size: 12.5px; color: var(--text); }
+
+    /* badge + preview row sit at the bottom */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 20px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .aws       .badge { color: var(--aws);       border-color: rgba(255,153,0,0.3);   background: rgba(255,153,0,0.07); }
+    .azure     .badge { color: var(--azure);     border-color: rgba(0,120,212,0.3);   background: rgba(0,120,212,0.07); }
+    .capgemini .badge { color: var(--capgemini); border-color: rgba(0,112,173,0.3);   background: rgba(0,112,173,0.07); }
+
+    /* clean text preview button */
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .preview-btn:hover {
+      border-color: #3a4060;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .preview-btn svg {
+      width: 13px; height: 13px;
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .preview-btn:hover svg {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+    .lightbox-inner img {
+      max-width: 88vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.7);
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #1e2330;
+      border: 1px solid #2d3347;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover { background: #2d3347; }
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      header { padding: 48px 24px 36px; }
+      h1 { font-size: 2rem; }
+      h1 span { font-size: 1.1rem; }
+      .grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      footer { padding: 20px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .preview-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Professional Certifications</p>
+    <h1>Adnan Aiman Mujeebuddin<span>Cloud &amp; Data Engineer</span></h1>
+    <p class="tagline">A verified record of certifications across AWS, Microsoft Azure, and Data Engineering — demonstrating hands-on expertise in cloud architecture and data platforms.</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- AWS Solutions Architect -->
+    <div class="card aws">
+      <div class="issuer-row">
+        <div class="issuer-dot"></div>
+        <span class="issuer-name">Amazon Web Services</span>
+      </div>
+      <div class="cert-title">AWS Certified Solutions Architect — Associate</div>
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Issued</span>
+          <span class="meta-value">June 10, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Expires</span>
+          <span class="meta-value">June 10, 2029</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Validation</span>
+          <span class="meta-value" style="font-size:11px;word-break:break-all;">bec59a58a015402b8500ba88817426dc</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="badge">Associate Level</span>
+        <button class="preview-btn" onclick="openLightbox('cert1.jpg')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Certificate
+        </button>
+      </div>
+    </div>
+
+    <!-- AWS Cloud Practitioner -->
+    <div class="card aws">
+      <div class="issuer-row">
+        <div class="issuer-dot"></div>
+        <span class="issuer-name">Amazon Web Services</span>
+      </div>
+      <div class="cert-title">AWS Certified Cloud Practitioner</div>
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Issued</span>
+          <span class="meta-value">June 4, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Expires</span>
+          <span class="meta-value">June 4, 2029</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Validation</span>
+          <span class="meta-value" style="font-size:11px;word-break:break-all;">f4619c2ebde6412dae861194023e822a</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="badge">Foundational</span>
+        <button class="preview-btn" onclick="openLightbox('cert4.jpg')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Certificate
+        </button>
+      </div>
+    </div>
+
+    <!-- Microsoft Azure -->
+    <div class="card azure">
+      <div class="issuer-row">
+        <div class="issuer-dot"></div>
+        <span class="issuer-name">Microsoft</span>
+      </div>
+      <div class="cert-title">Microsoft Certified: Azure Data Fundamentals <br> (DP-900)</div>
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Earned</span>
+          <span class="meta-value">March 2, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Credential ID</span>
+          <span class="meta-value">3F12F99E49C74B2</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Cert. No.</span>
+          <span class="meta-value">BF226B-691AA4</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="badge">Fundamentals</span>
+        <button class="preview-btn" onclick="openLightbox('cert3.jpg')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Certificate
+        </button>
+      </div>
+    </div>
+
+    <!-- Capgemini / EduBridge -->
+    <div class="card capgemini">
+      <div class="issuer-row">
+        <div class="issuer-dot"></div>
+        <span class="issuer-name">Capgemini × EduBridge</span>
+      </div>
+      <div class="cert-title">Certification Program in Data Engineering with AWS</div>
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">November 5, 2025</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Grade</span>
+          <span class="meta-value">A &nbsp;·&nbsp; 85%</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Enrollment</span>
+          <span class="meta-value">EBEON0925156638</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="badge">Industry Program</span>
+        <button class="preview-btn" onclick="openLightbox('cert2.jpg')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Certificate
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Adnan Aiman Mujeebuddin &nbsp;·&nbsp; Mumbai, India &nbsp;·&nbsp; All certifications are independently verifiable
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+      <img id="lightbox-img" src="" alt="Certificate" />
+    </div>
+    <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-img').src = '';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+
+</body>
+</html>
